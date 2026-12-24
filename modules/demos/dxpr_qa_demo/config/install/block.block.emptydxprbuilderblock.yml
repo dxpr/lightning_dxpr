@@ -19,8 +19,6 @@ settings:
   label: 'Empty DXPR Builder block'
   provider: block_content
   label_display: visible
-  status: true
-  info: ''
   view_mode: full
 visibility:
   request_path:

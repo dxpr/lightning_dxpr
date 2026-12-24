@@ -16,8 +16,6 @@ settings:
   label: 'Customer Support'
   provider: block_content
   label_display: '0'
-  status: true
-  info: ''
   view_mode: full
 visibility:
   request_path:
