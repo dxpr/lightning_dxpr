@@ -5,7 +5,7 @@ on:
 
 jobs:
   trigger-lightning_dxpr_project-exec-composer-install:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
     - name: Configure for the trigger
@@ -14,9 +14,9 @@ jobs:
         PAYLOAD="{\
         \"repository\": {\"GITHUB_REF\": \"$GITHUB_REF\", \"GITHUB_SHA\": \"$GITHUB_SHA\"}\
         }"
-        echo "::set-output name=payload::$PAYLOAD"
+        echo "payload=$PAYLOAD" >> "$GITHUB_OUTPUT"
 
-    - uses: peter-evans/repository-dispatch@v1
+    - uses: peter-evans/repository-dispatch@v3
       with:
         token: ${{ secrets.SM_GH_PAT }}
         event-type: exec-composer-install
